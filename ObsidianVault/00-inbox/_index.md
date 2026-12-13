@@ -21,9 +21,7 @@ Nơi tiếp nhận tất cả các ghi chú thô, ý kiến, trích dẫn, hoặ
 3. **Giữ sạch:** Cố gắng đưa số lượng file trong inbox về `0` (Inbox Zero).
 
 ## 📄 Danh sách ghi chú hiện tại
-*(Chưa có ghi chú nào)*
+- [[wave-d-human-note|Wave D human note]] - note
 
 ---
 [[MAP_OF_CONTENT|Xem Bản Đồ Tri Thức (MAP_OF_CONTENT)]]
-- [[smoke-live-20260819-053136|Smoke live OpenAgentd]] - note
-- [[wave-d-human-note|Wave D human note]] - note

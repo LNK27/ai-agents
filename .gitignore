@@ -144,3 +144,9 @@ recovery/
 **/stream_log.jsonl
 **/data.json
 **/.claude/
+.agents/.local/
+
+# Windows local tweak scripts (moved to D:\Windows-Tools)
+CHAY_TOI_UU_*.bat
+optimize_*.ps1
+backup_*.reg
