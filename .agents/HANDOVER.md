@@ -1,12 +1,12 @@
 ---
 schema_version: 1
 project: ai-agents
-updated_at: 2026-12-14T01:20:00+07:00
+updated_at: 2026-12-14T13:00:00+07:00
 updated_by: antigravity
 status: ready_for_next
 git:
   branch: main
-  head_commit: 5047379
+  head_commit: c584d12
   working_tree: clean
   touched_files:
     - .agents/HANDOVER.md
@@ -17,45 +17,35 @@ refs:
 ---
 
 ## 1. Mục tiêu hiện tại (Current Focus)
-- Hoàn tất chuyển đổi hệ sinh thái Second Brain tại `D:\ai-agents` sang kiến trúc **Lightweight Harness v2** (gỡ `OpenAgentd` + `browser-harness`, chưng cất tinh hoa sang `ADR-002` + `vault-gatekeeper.mjs` trong skill `obsidian-brain`, cài `agent-desktop@1.4.1` thay `windows-mcp`, dọn dẹp các dự án tồn đọng trên ổ `D:\` và chốt mốc commit sạch).
+- Chốt hạ bộ Global Skills tư duy kiến trúc & sơ đồ xuất bản riêng cho Antigravity (`diagram-design`, `codebase-design`, `domain-modeling` — `0 MB` RAM chạy nền) trên nền hệ sinh thái **Second Brain v2 (Lightweight Harness)** tại `D:\ai-agents`, sẵn sàng đóng băng tầng meta-tooling để chuyển sang làm dự án thực tế.
 
 ## 2. Trạng thái thực tế & Thay đổi đã kiểm chứng (Verified State)
-- **Đã xong & đã kiểm chứng**:
-  - **Nâng cấp `agent-desktop@1.4.1`**: Cài toàn cục qua `pnpm add -g --allow-build=agent-desktop agent-desktop@1.4.1`, kiểm chứng `version` (`1.4.1`), `status` (`ok: true`), `list-windows` (`ok: true`, xác nhận bản vá PR #786 / Issue #562 hoạt động chuẩn), lưu Global Skill tại `C:\Users\Latitude 5421\.gemini\config\skills\agent-desktop\SKILL.md`, và gỡ `windows-mcp` khỏi `C:\Users\Latitude 5421\.gemini\config\mcp_config.json`.
-  - **Kích hoạt 5 skill làm video cục bộ cho `D:\Ai-Video`**: Đã copy `video`, `social`, `motion-figure`, `blueprint-figure`, `isometric-explainer` sang `D:\Ai-Video\.agents\skills\` và `D:\Ai-Video\.claude\skills\` (giữ nguyên `notebooklm` và `claude-skills/`).
-  - **Dọn dự án cũ (0 commit chưa push)**: Đã xóa `D:\tdtu-hub` (`428.85 MB`), `D:\OpenMAIC` (`3.02 GB`), `D:\github\Claude-Usage-Checker` (`0.81 MB`) và thư mục rỗng `D:\github`.
-  - **Đóng sổ `D:\session-handover-lab`**: Đã backup handover cũ, commit `b8a6a3e` (`docs(handover): close session-handover-lab benchmark sandbox`), `git status` sạch và `node --test` pass `13/13`.
-  - **Ổn định `D:\Antigravity UI`**: Thêm xoay vòng log 512 KB (`node-engine/config.mjs`), chống trùng log + reconnect cooldown 3s cho WebSocket (`node-engine/daemon.mjs`), chạy `git init -b main` (chưa tạo commit baseline), `node --test tests/engine.test.mjs` pass `28/28`, restart daemon `PID 19568` (`RUNNING`, `1/1 window themed`, `quotaStatus: "ok"`).
-  - **Chưng cất & gỡ `OpenAgentd` + `browser-harness` (~2.33 GB)**:
-    - Vét cả 2 file `openagentd.db` (0 ghi chú cá nhân sót) và xác nhận `0` commit chưa push trên cả 2 repo.
-    - Viết `ObsidianVault/50-decisions/ADR-002-distilled-openagentd-patterns.md`, cập nhật `50-decisions/_index.md`, `MAP_OF_CONTENT.md`, dọn file smoke-test `00-inbox/smoke-live-20260819-053136.md`.
-    - Cài `vault-gatekeeper.mjs` vào `C:\Users\Latitude 5421\.gemini\config\plugins\personal-workflow\skills\obsidian-brain\scripts\vault-gatekeeper.mjs` và nâng cấp `obsidian-brain/SKILL.md` (`5/5` unit tests pass, `audit "D:\ai-agents\ObsidianVault"` trả `ok: true` với 7 folders / 12 notes / 0 lỗi).
-    - Gỡ sạch 2 submodule `OpenAgentd` & `browser-harness` (kèm `.gitmodules`), cập nhật `D:\ai-agents\AGENTS.md`, chạy lại `codegraph --no-color index "D:\ai-agents"` (`0.18 MB`, `[OK] Index is up to date`).
-  - **Gom 5 file tối ưu Windows & Commit mốc `Second Brain v2`**:
-    - Đã chuyển `CHAY_TOI_UU_MANG.bat`, `CHAY_TOI_UU_SSD_RAM.bat`, `backup_ax201.reg`, `optimize_network.ps1`, `optimize_ssd_ram.ps1` ra `D:\Windows-Tools`.
-    - Bổ sung pattern chặn 5 file này vào `D:\ai-agents\.gitignore`.
-    - Đã commit mốc kiến trúc `5047379` (`refactor(architecture): migrate Second Brain to Lightweight Harness v2`) tại local (chưa `git push`).
-- **Đang ở local (chưa push)**:
-  - Nhánh `main` của `D:\ai-agents` đang đi trước `origin/main` ở local (chưa `git push`). `D:\Antigravity UI` mới `git init` (chưa tạo commit baseline).
+- **Đã xong & đã kiểm chứng (Phiên 03:04–03:39 14/12/2026)**:
+  - **Cài gọn Global Skill `diagram-design` riêng cho Antigravity**: Trích xuất bản tinh gọn từ `cathrynlavery/diagram-design` vào `C:\Users\Latitude 5421\.gemini\config\skills\diagram-design\` (`179` files / `~3.0 MB`, loại bỏ biến thể gallery/CI `-dark`/`-full`/`-animated` và `index.html`, `0` broken links). Chạy `self_check.py` và `verify_geometry.py` trên `assets/example-architecture.html` đều đạt `exit code 0`.
+  - **Cài chọn lọc & bản địa hóa `codebase-design` + `domain-modeling` qua `/swarm`**:
+    - `C:\Users\Latitude 5421\.gemini\config\skills\codebase-design\`: Gồm `SKILL.md`, `DEEPENING.md`, `DESIGN-IT-TWICE.md` (bỏ `agents/openai.yaml`, bổ sung hướng dẫn dùng `invoke_subagent` trên Antigravity).
+    - `C:\Users\Latitude 5421\.gemini\config\skills\domain-modeling\`: Gồm `SKILL.md`, `GLOSSARY-FORMAT.md`, `ADR-FORMAT.md` (bỏ `agents/openai.yaml`, đã vá bỏ chỉ dẫn xóa ADR cũ sang đánh dấu `superseded` và ưu tiên `.agents/DECISIONS.md` / `ObsidianVault/50-decisions/` trước khi fallback về `docs/adr/`).
+    - Worker `verifier` nghiệm thu độc lập `22/22` checks pass (`0` lỗi); xác nhận `~/.claude/skills` và `~/.agents/skills` không bị chạm vào (chỉ có `session-handover`).
+  - **Đối chiếu thực tế các hạng mục tồn đọng từ phiên 01:20**: Đã xác minh trên đĩa `D:\Antigravity UI` đã có commit baseline `b9204f0` (`working_tree` sạch), `C:\Users\Latitude 5421\.claude\skills` chỉ còn Junction `session-handover` (đã sạch 8 skill DOMYH), và `C:\Users\Latitude 5421\.claude\CLAUDE.md` không còn dòng `hsa_`.
+- **Đã xong từ mốc trước (`Second Brain v2` — commits `5047379`, `c584d12`)**:
+  - Cài `agent-desktop@1.4.1` thay `windows-mcp`; copy 5 skill video cục bộ cho `D:\Ai-Video`; xóa `D:\tdtu-hub`, `D:\OpenMAIC`, `D:\github`; đóng sổ `D:\session-handover-lab` (`b8a6a3e`); chưng cất `ADR-002` + `vault-gatekeeper.mjs` và gỡ `OpenAgentd` + `browser-harness`; gom 5 file tối ưu Windows sang `D:\Windows-Tools`.
 
 ## 3. Quyết định & Giả định (Decisions & Assumptions)
 - **USER CONFIRMED**:
-  - Cài `agent-desktop@1.4.1` (CLI + Global Skill) thay thế `windows-mcp` để tiết kiệm ~85 MB RAM nền.
-  - Kích hoạt 5 skill làm video cục bộ cho `D:\Ai-Video`, tạm gác các việc khác của `D:\Ai-Video` để tính sau.
-  - Xóa hoàn toàn `D:\tdtu-hub`, `D:\OpenMAIC`, `D:\github\Claude-Usage-Checker`.
-  - Commit đóng sổ sandbox `D:\session-handover-lab` (`b8a6a3e`).
-  - Gia cố ổn định `D:\Antigravity UI` và bọc `git init`.
-  - Duyệt `/learn` nâng cấp skill `obsidian-brain` kèm `vault-gatekeeper.mjs` (chuẩn 7 thư mục + Propose-First), viết `ADR-002`, và gỡ bỏ hoàn toàn cả `OpenAgentd` lẫn `browser-harness` (`ADR-001` phần D1/D2/D5/D10 được kế thừa/thay thế bởi `ADR-002`).
-  - Gom 5 file tối ưu mạng/SSD Windows sang `D:\Windows-Tools`, thêm pattern chặn vào `.gitignore` và commit mốc `Second Brain v2 (Lightweight Harness)` cho `D:\ai-agents`.
+  - **Không cài `freellmapi` chạy nền**: Tránh nuôi thêm daemon Node + SQLite + UI đi ngược `ADR-002` và tránh làm gãy tính ổn định tool-call/cost-cap của `worker-delegation` (`dispatch-worker.mjs`); giữ luồng `Antigravity (plan/spec)` + `opencode (DeepSeek)`.
+  - **Không cài nguyên gói `mattpocock/skills` (~25 skills) và chưa cài `Graphify`**: Tránh trùng lặp với `session-handover`, `/grill-me`, `rich-elicitation`, `codegraph` và tránh phình input token mỗi lượt chat.
+  - **Chỉ cài riêng 3 Global Skills tĩnh cho Antigravity (`0 MB` RAM nền)**: `diagram-design` (vẽ HTML+SVG xuất bản; giữ Mermaid cho tài liệu sống trong Git), `codebase-design` (thiết kế Deep Modules & Seams), và `domain-modeling` (`GLOSSARY.md` + ADR bảo toàn lịch sử `superseded`).
+  - Bảo toàn toàn bộ các quyết định `USER CONFIRMED` của mốc `Second Brain v2` (`ADR-002`, `vault-gatekeeper.mjs`, `agent-desktop@1.4.1`).
 - **AGENT ASSUMPTION**:
-  - Không có giả định kỹ thuật chưa được duyệt trong các phần đã triển khai.
+  - Không có.
 - **UNKNOWN**:
-  - Không còn.
+  - Không có.
 
 ## 4. Lỗi chưa giải quyết & Ngõ cụt cấm lặp lại (Blockers & Failed Attempts)
-- **Hook `[ECC Safety Gate]` chặn ghi trực tiếp vào `~/.gemini/config/config.json`**: Không thử sửa file này bằng tool; muốn tắt lịch cron `check-vercel-agent-desktop` hoặc tắt plugin thừa (`firebase`, `gcp-datacloud`, `superpowers`) phải thao tác trực tiếp trên UI (`sidecar://dashboard` / Plugins Manager).
+- **Hook `[ECC Safety Gate]` chặn ghi trực tiếp vào `~/.gemini/config/config.json`**: Không sửa file này bằng tool; muốn tắt các plugin thừa đang tốn input token (`chemistry`, `genomics`, `structural-biology`, `gcp-datacloud`, `firebase`, `superpowers`) hoặc kiểm tra lịch cron phải thao tác trực tiếp trên UI Antigravity (Plugins Manager / `sidecar://dashboard`).
+- **Tiến trình MCP `harness-mcp-v2` chiếm `~321 MB` RAM nền**: Nếu không có nhu cầu dùng MCP `harness` thường xuyên, cân nhắc tắt trong cấu hình MCP để giải phóng RAM cho máy 16GB.
 - **Nhắc nhở bảo mật thủ công trên web**: Người dùng cần tự kiểm tra/rotate bộ key cũ từng lộ trong git history của `tdtu-hub` (Supabase + Telegram BotFather) và Google API key cũ của `browser-use` hồi tháng 8 nếu chưa đổi.
 
 ## 5. Việc ĐẦU TIÊN cần làm ở phiên tiếp theo (Immediate Next Action)
-1. Chờ người dùng chốt có tạo commit baseline cho `D:\Antigravity UI` và xác nhận xóa vĩnh viễn 8 thư mục skill DOMYH (`4.36 MB`) trong `C:\Users\Latitude 5421\.claude\skills` (giữ nguyên Junction `session-handover`) + dọn dòng ép gọi MCP `hsa_*` trong `C:\Users\Latitude 5421\.claude\CLAUDE.md`.
-2. Chạy `git push` cho `D:\ai-agents` khi người dùng yêu cầu.
+1. Vào UI **Plugins Manager** của Antigravity tắt bớt các plugin chuyên ngành không dùng thường xuyên (`chemistry`, `genomics`, `structural-biology`, `gcp-datacloud`, `firebase`...) để cắt giảm "thuế mặt bằng" input token mỗi lượt gọi Carbon/Opus.
+2. **Đóng băng việc cài thêm công cụ AI mới**: Mở trực tiếp workspace của một dự án thực tế / đồ án chuyên ngành Tự động hóa để áp dụng bộ khung hiện tại (`codegraph` + `codebase-design` + `domain-modeling` + `worker-delegation`).
